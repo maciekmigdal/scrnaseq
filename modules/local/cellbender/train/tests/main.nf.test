@@ -1,0 +1,33 @@
+// The real train -> checkpoint -> estimate round trip is covered once, in ../../estimate/tests/main.nf.test
+// (its setup runs CELLBENDER_TRAIN), to avoid running CellBender repeatedly.
+nextflow_process {
+    name 'Test Process CELLBENDER_TRAIN'
+    script '../main.nf'
+    process 'CELLBENDER_TRAIN'
+
+    tag "modules"
+    tag "modules_local"
+    tag "cellbender"
+    tag "cellbender/train"
+
+    test("cellbender train - stub") {
+        options '-stub'
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id:'test' ],
+                    file(params.modules_testdata_base_path + 'genomics/homo_sapiens/scrnaseq/h5ad/SRR28679759_raw_matrix.h5ad', checkIfExists: true)
+                ]
+                """
+            }
+        }
+        then {
+            assertAll(
+                { assert process.success },
+                { assert process.out.checkpoint },
+                { assert process.out.log }
+            )
+        }
+    }
+}

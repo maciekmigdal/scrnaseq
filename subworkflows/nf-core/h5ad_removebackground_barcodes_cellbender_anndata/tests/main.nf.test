@@ -30,6 +30,33 @@ nextflow_workflow {
         }
     }
 
+    test("h5ad - h5ad_removebackground_barcodes_cellbender_anndata - two stage - stub") {
+        options '-stub'
+        when {
+            params {
+                cellbender_two_stage = true
+            }
+            workflow {
+                """
+                input[0] = channel.value([
+                    [ id:'test' ], // meta map
+                    file(params.modules_testdata_base_path + 'genomics/homo_sapiens/scrnaseq/h5ad/SRR28679759_raw_matrix.h5ad', checkIfExists: true)
+                ])
+                """
+            }
+        }
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert workflow.out.h5ad },
+                // the two-stage processes ran and the single-stage one did not
+                { assert workflow.trace.tasks().any { it.name.contains('CELLBENDER_TRAIN') } },
+                { assert workflow.trace.tasks().any { it.name.contains('CELLBENDER_ESTIMATE') } },
+                { assert !workflow.trace.tasks().any { it.name.contains('CELLBENDER_REMOVEBACKGROUND') } }
+            )
+        }
+    }
+
     test("h5ad - h5ad_removebackground_barcodes_cellbender_anndata - stub") {
         options '-stub'
         when {
