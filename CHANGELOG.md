@@ -13,6 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add json schema validation for `cellrangerarc` aligner ([#584](https://github.com/nf-core/scrnaseq/pull/584)).
 - Add `vdj_t`, `vdj_t_gd` and `vdj_b` samplesheet `feature_type` values for `cellrangermulti`, so T cell (alpha/beta), T cell (gamma/delta) and B cell V(D)J libraries of the same sample are passed to Cell Ranger as separate `VDJ-T`, `VDJ-T-GD` and `VDJ-B` libraries. `vdj_t_gd` requires `--vdj_inner_enrichment_primers`, and a sample cannot combine `vdj` with the chain-specific types ([#595](https://github.com/nf-core/scrnaseq/pull/595))
 
+- Add opt-in `--cellbender_two_stage` to split CellBender into a GPU training step (`CELLBENDER_TRAIN`) and a CPU-only posterior estimation step (`CELLBENDER_ESTIMATE`) so GPUs are not held idle.
+
 ### Chore
 
 - Replace local `mtx_to_h5ad` module with `custom/mtx2h5ad` module from nf-core ([#614](https://github.com/nf-core/scrnaseq/pull/614)).

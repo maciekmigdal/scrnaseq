@@ -91,6 +91,11 @@
                     "type": "boolean",
                     "description": "Skip cellbender empty drops filter subworkflow"
                 },
+                "cellbender_two_stage": {
+                    "type": "boolean",
+                    "description": "Run CellBender in two stages: GPU training (stopped once the checkpoint is written), then CPU-only posterior estimation from the checkpoint. Avoids holding a GPU idle during the CPU-bound estimation. Use identical ext.args for CELLBENDER_TRAIN and CELLBENDER_ESTIMATE.",
+                    "help_text": "Experimental. TRAIN detects the end of training by matching CellBender's log output (override with ext.train_done_regex)."
+                },
                 "skip_qcatch": {
                     "type": "boolean",
                     "description": "Skip qcatch QC for simpleaf aligner"
