@@ -28,7 +28,7 @@ process CELLBENDER_TRAIN {
         checkpoint_mins = task.ext.checkpoint_mins ?: 7.0
         // Regex of the log line that marks the end of training / start of the CPU-bound posterior phase.
         // Override with ext.train_done_regex if the CellBender version prints something different.
-        done_regex = task.ext.train_done_regex ?: "Constructing posterior|Creating posterior|Computing posterior|Posterior"
+        done_regex = task.ext.train_done_regex ?: "Inference procedure complete"
         """
         TMPDIR=. cellbender remove-background \\
             ${args} \\
